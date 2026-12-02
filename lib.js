@@ -1,7 +1,7 @@
 // طبقة البيانات: Supabase لو متظبط، وإلا وضع تجريبي بـ localStorage
 var C=window.CAFE,LIVE=!!(C.SUPABASE_URL&&C.SUPABASE_KEY),TOKEN=null;
 function H(extra){var h={apikey:C.SUPABASE_KEY,Authorization:"Bearer "+(TOKEN||C.SUPABASE_KEY),"Content-Type":"application/json"};for(var k in extra||{})h[k]=extra[k];return h}
-function api(p,o){o=o||{};o.headers=H(o.headers);return fetch(C.SUPABASE_URL+"/rest/v1/"+p,o).then(function(r){if(!r.ok)throw new Error("خطأ "+r.status);return r.status==204?null:r.json()})}
+function api(p,o){o=o||{};o.headers=H(o.headers);return fetch(C.SUPABASE_URL+"/rest/v1/"+p,o).then(function(r){if(!r.ok)throw new Error("خطأ "+r.status);return r.status==204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
 var DB={
  list:function(){if(LIVE){var t=new Promise(function(_,no){setTimeout(function(){no(new Error("timeout"))},7000)});return Promise.race([api("menu_items?select=*&order=sort.asc"),t]).then(function(a){try{localStorage.setItem("dm_cache",JSON.stringify(a))}catch(e){}return a}).catch(function(e){if(window.IS_ADMIN)throw e;var c=localStorage.getItem("dm_cache");return c?JSON.parse(c):window.DEFAULT_ITEMS})}var s=localStorage.getItem("dm_items");return Promise.resolve(s?JSON.parse(s):window.DEFAULT_ITEMS)},
  save:function(it){if(LIVE){return it.id?api("menu_items?id=eq."+it.id,{method:"PATCH",body:JSON.stringify((function(o){var c={};for(var k in o)if(k!=="id")c[k]=o[k];return c})(it))}):api("menu_items",{method:"POST",body:JSON.stringify(it),headers:{Prefer:"return=minimal"}})}
