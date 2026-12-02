@@ -62,7 +62,5 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 20px}
 .bpr{display:flex;gap:6px;flex-wrap:wrap}
 .bpr span{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:3px 10px;font-size:12.5px;color:var(--cream)}
 .bpr b{color:var(--gold2)}
-.bwa{margin-top:auto;display:flex;gap:6px;padding-top:4px}
-.bwa .btn{border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.35;text-align:center}
-.bwa .btn:first-child{flex:1}
-.bwa .btn.ghost{flex:0 0 auto}
+.bwa{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.bwa .btn{border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.35;text-align:center;width:100%}
