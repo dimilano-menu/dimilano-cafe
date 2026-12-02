@@ -6,7 +6,7 @@
 <div class="meta"><span class="pill" id="addr"></span><span class="pill" id="hrs"></span></div>
 <div class="acts"><a class="btn" href="#menu">شوف المنيو</a><a class="btn ghost" id="map" target="_blank" rel="noopener">الموقع على الخريطة</a></div></div>
 <div class="bar" id="menu"><input id="q" type="search" placeholder="دور على صنف..."><div id="nav"></div></div>
-<main id="m">جاري التحميل...</main>
+<main id="m">جاري التحميل...</main><section id="bsec" hidden></section>
 <section style="max-width:1000px;margin:26px auto 0;padding:0 14px"><h2>من شغلنا</h2><div class="gal"><img src="g1.jpg" alt="حلى دي ميلانو" loading="lazy" decoding="async"><img src="g2.jpg" alt="وافل دي ميلانو" loading="lazy" decoding="async"><img src="g3.jpg" alt="ميني بان كيك" loading="lazy" decoding="async"><img src="g4.jpg" alt="مشروب دي ميلانو" loading="lazy" decoding="async"></div></section>
 <div class="loc"><img class="store" src="store.jpg" alt="واجهة كافيه دي ميلانو" loading="lazy" decoding="async"><h2 style="justify-content:center">تعالى زورنا</h2><p id="addr2"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" id="tel">اتصل 01064803999</a><a class="btn" id="tel2">اتصل 01095906142</a></div></div><footer>الأسعار بالجنيه المصري</footer>
 <div class="cartbar" id="cb" hidden><button class="btn" id="cbb"></button></div>
@@ -38,4 +38,11 @@ $("q").oninput=function(){var v=$("q").value.trim();document.querySelectorAll(".
 window.addEventListener("scroll",function(){var cur="";document.querySelectorAll("section").forEach(function(s){if(s.getBoundingClientRect().top<160)cur=s.id});document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.c==cur)})},{passive:true});
 (function(){var c=null;try{c=JSON.parse(localStorage.getItem("dm_cache")||"null")}catch(e){}items=c||window.DEFAULT_ITEMS;draw();
 var t=new Promise(function(_,no){setTimeout(no,6000)});Promise.race([api("menu_items?select=*&order=sort.asc"),t]).then(function(a){try{localStorage.setItem("dm_cache",JSON.stringify(a))}catch(e){}items=a;draw()}).catch(function(){})})();
+
+var ROAST={light:"فاتح",medium:"وسط",dark:"غامق"},BTILE={light:0,medium:1,dark:2};
+function beanCard(b){var r=BTILE[b.roast]!=null?b.roast:"medium",ph=b.image?"<img src='"+esc(b.image)+"' alt='"+esc(b.name)+"' loading='lazy' decoding='async' width='400' height='300'>":"<div class='btile t"+BTILE[r]+"'></div>";
+var pr="";if(b.p250)pr+="<span>250 جم <b>"+b.p250+" ج</b></span>";if(b.p500)pr+="<span>500 جم <b>"+b.p500+" ج</b></span>";if(b.p1000)pr+="<span>1 كجم <b>"+b.p1000+" ج</b></span>";
+var msg="أهلاً، عايز أسأل عن بن "+b.name+(b.origin?" ("+b.origin+")":"")+" - متاح؟";
+return "<div class='bcard'><div class='ph'>"+ph+"</div><div class='bb'><div class='bn'>"+esc(b.name)+"</div><div class='bmeta'>"+(b.origin?"<span class='bo'>"+esc(b.origin)+"</span>":"")+"<span class='roast rr-"+r+"'>تحميص "+ROAST[r]+"</span></div>"+(b.notes?"<div class='bnotes'>"+esc(b.notes)+"</div>":"")+(pr?"<div class='bpr'>"+pr+"</div>":"")+"<div class='bwa'><a class='btn sm' target='_blank' rel='noopener' href='"+waLink(msg)+"'>اسأل عن البن على واتساب</a><a class='btn sm ghost' target='_blank' rel='noopener' href='"+waLink(msg,C.whatsapp2)+"'>رقم ٢</a></div></div></div>"}
+(function(){api("beans?select=*&order=sort.asc").then(function(b){var l=(b||[]).filter(function(x){return x.available});if(!l.length)return;var s=$("bsec");s.innerHTML="<h2>بن مختص<small>Specialty Coffee Beans</small></h2><p class='sub'>بن مختار بعناية من أفضل المحاصيل - اسألنا عن التحميصة والنكهة اللي تناسبك</p><div class='bgrid'>"+l.map(beanCard).join("")+"</div>";s.hidden=false;$("nav").innerHTML+="<a href='#bsec' data-c='bsec'>بن مختص</a>"}).catch(function(){})})();
 </script></body></html>
